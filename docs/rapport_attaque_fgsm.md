@@ -17,3 +17,4 @@ Attaque FGSM (Fast Gradient Sign Method) réalisée sur le modèle flottant UQ-P
 - **ASR après attaque : 31.0%**
 ## Conclusion
 Le modèle est vulnérable à l'attaque FGSM. Même un bruit imperceptible (epsilon=0.05) suffit à tromper l'autoencodeur et à augmenter significativement son erreur de reconstruction.
+Un modèle a été entraîné avec des exemples attaqués (FGSM). L'ASR est passé de 43% (modèle normal) à 30% (modèle adverse). Cette défense est efficace mais nécessite plus d'époques pour être optimale.
