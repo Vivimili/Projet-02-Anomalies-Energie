@@ -17,9 +17,14 @@ Le travail est bien lancé, mais quatre problèmes faussent les chiffres actuels
    courant/irradiance.
 
 Autres points : l'attaque modifie aussi `t_sin`/`t_cos` (l'heure), ce qu'un attaquant capteur
-ne contrôle pas ; les scripts `01_…04_` du zip `UQ_PI_AE_Repro_.zip` ne sont pas dans le dépôt,
-donc personne ne peut refaire les résultats sans le zip.
+ne contrôle pas.
 
-Tout est corrigé dans `src/attaques_adverses.py` (FGSM + PGD, plusieurs epsilon, INT-8 par
-transfert, filtre physique). Test rapide sur un petit jeu synthétique : le script tourne de bout
-en bout ; les chiffres réels restent à produire sur `data/pv_sdm.csv`.
+5. **Ce n'était pas le bon détecteur.** Le vrai PI-AE note chaque point avec l'erreur *max* sur
+   les capteurs + le résidu physique, pas la MSE moyenne. Les notebooks attaquaient un autre modèle.
+
+Le paquet `UQ_PI_AE_Repro_` est maintenant dans `repro/` (chemins corrigés). Il reproduit
+exactement la thèse (F1 = 0,702) et sauvegarde le PI-AE. `src/attaques_adverses.py` attaque ce
+vrai détecteur. Nouveaux résultats : `docs/rapport_attaque_fgsm.md`.
+
+Note : sur Colab le PI-AE donnait F1 = 0,669 au lieu de 0,702. L'écart vient probablement de la
+version de PyTorch. Ici (PyTorch 2.15, CPU), on retrouve 0,702.
