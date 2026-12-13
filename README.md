@@ -117,5 +117,5 @@ and run all cells (self-contained, CPU only, ~5 min).
   latency and memory cost of the defenses.
 
 ## Author
-[@Vivimili](https://github.com/Vivimili).
+Vicentia ([@Vivimili](https://github.com/Vivimili)) and Jérémie (PV physics and physical bounds).
 Licensed under MIT.
