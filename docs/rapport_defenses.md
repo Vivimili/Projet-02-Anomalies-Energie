@@ -41,3 +41,17 @@ et optimise contre elle (EOT pour le lissage aléatoire). Sinon les chiffres ser
 ## Reproduire
 `python src/defenses.py && python src/figure_defenses.py` (environ 1 minute sur CPU), ou le
 notebook `notebooks/Semaine4_Defenses.ipynb` dans Colab.
+
+## Vérification dans Google Colab (13 déc. 2026)
+Le notebook `notebooks/Semaine4_Defenses.ipynb` a été exécuté de bout en bout dans Colab.
+La version de PyTorch de Colab donne un PI-AE légèrement différent (F1 = 0,669 au lieu de 0,702
+dans la thèse, et 0,697 avec la normalisation figée sur la validation). Les conclusions restent
+les mêmes :
+
+| Défense (Colab) | F1 | Évasion ε = 0,02 | Fausse alarme ε = 0,02 |
+|---|---|---|---|
+| D0 référence | 0,697 | 27,7 % | 48,6 % |
+| D1 poids physique w = 4 | 0,754 | 26,2 % | 55,0 % |
+| D2 entraînement adverse | 0,718 | 28,4 % | 42,9 % |
+| D5 redondance | 0,697 | 17,2 % | 3,0 % |
+| **D5 + physique w = 4** | **0,754** | **14,1 %** | **8,8 %** |
